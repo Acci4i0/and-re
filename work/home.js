@@ -183,9 +183,7 @@
   }
 
   function jump(y) {
-    var l = window.__lenis;
-    if (l) l.scrollTo(y, { immediate: true, force: true });
-    else window.scrollTo(0, y);
+    window.scrollTo(0, y);
   }
 
   // distanza di un item da una posizione, avvolta sul giro intero
@@ -206,7 +204,6 @@
     root.removeAttribute("data-developing");
     stage.inert = false;
     html.removeAttribute("data-scroll-lock");
-    if (window.__lenis) window.__lenis.start();
     C = lastY = window.scrollY;
   }
 
@@ -335,7 +332,6 @@
 
   if (intro) root.setAttribute("data-developing", "");
   html.setAttribute("data-scroll-lock", "");
-  if (window.__lenis) window.__lenis.stop();
 
   function begin() {
     jump(L);

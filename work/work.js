@@ -1,6 +1,8 @@
 /* work — pezzi comuni a tutte le pagine:
      - nav e pannello About
-     - scroll fluido (Lenis) solo con il mouse, come il riferimento
+     - scroll nativo del browser: la pagina segue la rotella nello stesso
+       fotogramma (Lenis, che il riferimento usa col mouse, la faceva
+       arrivare 0,4-0,7 s dopo: tolto su richiesta, dic 2026)
      - transizioni tra pagine
      - testo che sale, immagini che si svelano, parallax, video in vista
 
@@ -88,12 +90,10 @@
       btn.setAttribute("aria-expanded", String(v));
       if (v) {
         html.setAttribute("data-scroll-lock", "");
-        if (window.__lenis) window.__lenis.stop();
       } else {
         if (panel.contains(document.activeElement)) btn.focus();
         // la home tiene il blocco durante la sua intro: non lo tolgo io
         if (!html.hasAttribute("data-intro")) html.removeAttribute("data-scroll-lock");
-        if (window.__lenis) window.__lenis.start();
       }
     }
     btn.addEventListener("click", function () { set(!open); });
@@ -132,16 +132,6 @@
     requestAnimationFrame(watch);
     var t = 0;
     window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(watch, 150); });
-  }
-
-  /* ============================ scroll fluido ============================ */
-
-  function smoothScroll() {
-    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!fine || reduced || typeof window.Lenis !== "function") return;
-    var lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
-    window.__lenis = lenis;
-    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   }
 
   /* ============================ transizioni ============================ */
@@ -328,7 +318,6 @@
     /* da chiamare quando il contenuto della pagina e' nel DOM */
     start: function (current) {
       mountHeader(current);
-      smoothScroll();
       riseReady();
       maskReveal();
       imageParallax();

@@ -208,8 +208,11 @@
     <!-- area di clamp: top-0 left-0 bottom-[90px] right-[90px] -->
     <div class="folders-area" id="folders-area">
 
-      <!-- index 0 — x .65 y .75, icona grigia, label "asterione" -->
-      <a draggable="false" data-drag="true" data-index="0" class="folder-item"
+      <!-- index 0 — x .65 y .75, icona grigia, label "asterione".
+           NASCOSTA (dic 2026): non si vede piu' sul desktop, ma la cartella e
+           la sua pagina (nuthoughts.html) restano. Per rimetterla basta
+           togliere l'attributo hidden qui sotto. -->
+      <a hidden draggable="false" data-drag="true" data-index="0" class="folder-item"
          style="top:75%;left:65%;-webkit-touch-callout:none" href="nuthoughts.html">
         <img draggable="false" src="assets/folder-gray.png" width="64" height="64" class="pixelated">
         <span class="folder-label">asterione</span>
