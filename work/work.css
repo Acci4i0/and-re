@@ -110,6 +110,29 @@ html[data-scroll-lock], html[data-scroll-lock] body {
   .nav-bottom { bottom: 0; padding-bottom: max(var(--margin), env(safe-area-inset-bottom)); }
 }
 
+/* IT / EN: la lingua spenta e' attenuata */
+.lingua { position: relative; white-space: nowrap; }
+.lingua button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  opacity: .45;
+}
+.lingua button[aria-pressed="true"] { opacity: 1; }
+.lingua i { font-style: normal; margin: 0 .35em; opacity: .45; }
+@media (pointer: coarse) {
+  .nav-lingua { position: relative; }
+  .nav-lingua .mask, .nav-lingua .line { overflow: visible; }
+  html[data-intro="running"] .nav-lingua .mask { overflow: hidden; }
+  .lingua::before { content: ""; position: absolute; inset: -17px -8px; }
+  .lingua button { position: relative; }
+}
+
 /* una voce = una riga che sale da dentro una maschera */
 .nav-item { display: block; white-space: nowrap; flex: none; cursor: pointer; }
 .mask { display: block; overflow: hidden; }

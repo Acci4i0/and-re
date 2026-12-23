@@ -151,39 +151,6 @@ img { max-width: 100%; height: auto; display: block; vertical-align: middle; }
 
 .hidden { display: none; }
 
-/* ===== social bottom =====
-   originale: fixed bottom-8 left-0 right-0 h-0 flex justify-center items-center z-30 */
-.socialbar {
-  position: fixed;
-  bottom: 2rem;
-  left: 0;
-  right: 0;
-  height: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 30;
-}
-
-/* originale: absolute bottom-0 text-black/50 font-mono
-   + riga flex, per reggere le due figure ai lati (vedi sezione FIGURE in fondo).
-
-   Il bottom non e' piu' 0: questo elemento e' ancorato in basso dentro un
-   contenitore alto 0, quindi crescendo da 17.6px (una riga di testo) a
-   --fig-h spingerebbe il testo verso l'alto di meta' della differenza.
-   Il calc restituisce esattamente quello scarto, cosi' la riga di link resta
-   al pixel dov'era prima delle figure. */
-.socialbar-inner {
-  position: absolute;
-  bottom: calc((1.1rem - var(--fig-h)) / 2);
-  color: rgba(0, 0, 0, .5);
-  font-family: JetBrains Mono, monospace;
-  display: flex;
-  align-items: center;
-  gap: var(--fig-gap);
-}
-.social-link:hover { color: rgb(205 63 37); }
-
 /* ===== modal =====
    originale: fixed inset-0 bg-black/50 z-40 + panel centrato,
    max = calc(min(100vh,100vw,800px) - 32px), nessuna animazione */
@@ -324,7 +291,10 @@ img { max-width: 100%; height: auto; display: block; vertical-align: middle; }
 }
 
 /* ===== FIGURE (sprite click-to-play) =====
-   Due figure animate ai lati della riga social. L'asset di partenza e' un GIF
+   Due figure animate, prima ai lati della riga social in home. Dal 23/12/2026
+   non sono in nessuna pagina: stile, main.js e sprite restano pronti per
+   rimetterle altrove (<button class="figure" data-figure> con dentro uno
+   <span class="figure-sprite">). L'asset di partenza e' un GIF
    (640x640, 350 frame dichiarati, 175 reali, sfondo opaco, loop infinito).
    Un GIF nel browser non ha API: non si ferma, non si riavvolge, non si
    riproduce una volta sola. E' stato quindi convertito una tantum in uno sprite
@@ -622,6 +592,33 @@ video.nt-photo--master { height: auto; }
 .cv-competenze b { flex: none; min-width: 5.5em; display: block; }
 .cv-competenze b + span { display: block; opacity: .85; }
 
+/* IT / EN in fondo a destra, sulla riga dell'ultimo contatto. Non scende sotto
+   gli 11px: sul telefono il CV e' minuto e il comando va comunque toccato. */
+.cv { position: relative; }
+.cv-lingua {
+  position: absolute; /* ancorata all'angolo: non si sposta cambiando lingua */
+  right: calc(var(--cv-lato) * .055);
+  bottom: calc(var(--cv-lato) * .055);
+  font-size: max(1em, 11px);
+  line-height: 1.4;
+}
+.lingua { position: relative; white-space: nowrap; }
+.lingua button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  opacity: .5;
+}
+.lingua button[aria-pressed="true"] { opacity: 1; }
+.lingua i { font-style: normal; margin: 0 .35em; opacity: .5; }
+.lingua::before { content: ""; position: absolute; inset: -14px; }
+.lingua button { position: relative; }
+
 /* Quello che manca e' segnato, non inventato. */
 .cv-manca {
   opacity: .6;
@@ -640,4 +637,5 @@ video.nt-photo--master { height: auto; }
 @media (max-width: 560px) {
   :root { --cv-lato: calc(min(100vh, 100vw, 800px) - 16px); }
   .cv-ritratto { width: calc(var(--cv-lato) * .22); }
+  .cv-lingua { bottom: calc(var(--cv-lato) * .032); }
 }

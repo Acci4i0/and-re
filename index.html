@@ -261,25 +261,6 @@
     </div>
   </div>
 
-  <!-- social bottom: fixed bottom-8, centrato.
-       Ai lati due figure animate. Sono <button> veri, non div cliccabili: sono
-       controlli, e vanno raggiunti da tastiera. L'aria-label distingue i due
-       lati, altrimenti uno screen reader annuncerebbe due voci identiche.
-       Lo sprite e' uno <span> interno aria-hidden: essendo separato dal bottone
-       puo' sbordare fuori dal box durante l'animazione senza allargare l'area
-       di click, che resta quella del blob a riposo. -->
-  <div class="socialbar">
-    <div class="socialbar-inner">
-      <button type="button" class="figure" data-figure aria-label="Play the figure animation (left)">
-        <span class="figure-sprite" aria-hidden="true"></span>
-      </button>
-      <span class="socialbar-links"><a class="social-link" href="mailto:lando.andrea04@gmail.com">mail</a> / <a class="social-link" href="https://instagram.com/andrelndo" target="_blank" rel="noreferrer">instagram</a> / <a class="social-link" href="https://github.com/Acci4i0" target="_blank" rel="noreferrer">github</a></span>
-      <button type="button" class="figure" data-figure aria-label="Play the figure animation (right)">
-        <span class="figure-sprite" aria-hidden="true"></span>
-      </button>
-    </div>
-  </div>
-
   <!-- Velo di apertura delle cartelle info e foto: ci si scrive la parola
        unendo i puntini, poi si apre la pagina. Uno solo per entrambe: non
        possono essere aperte insieme. Nasce nascosto e senza JavaScript resta
@@ -309,36 +290,35 @@
       <div class="cv-colonna">
         <div class="cv-intestazione">
           <h1 class="cv-nome">ANDREA LANDO</h1>
-          <p class="cv-ruolo">Sviluppatore front-end &middot; ingegneria gestionale</p>
+          <p class="cv-ruolo" data-en="Front-end developer &middot; management engineering">Sviluppatore front-end &middot; ingegneria gestionale</p>
         </div>
 
         <section class="cv-blocco">
-          <h2>CHI SONO</h2>
-          <p>Lavoro dove si incontrano prodotto, dati e interfaccia. A parte,
-             rifaccio da zero in vanilla le interazioni che mi colpiscono.</p>
+          <h2 data-en="ABOUT ME">CHI SONO</h2>
+          <p data-en="I occasionally build or rebuild websites for any kind of business.">Occasionalmente faccio o rifaccio siti per qualsiasi tipo di attivit&agrave;.</p>
         </section>
 
         <section class="cv-blocco cv-competenze">
-          <h2>COMPETENZE</h2>
+          <h2 data-en="SKILLS">COMPETENZE</h2>
           <ul>
-            <li><b>Front-end</b><span>React, Next.js, JavaScript e TypeScript, HTML, CSS</span></li>
-            <li><b>Strumenti</b><span>Git e GitHub, deploy su GitHub Pages</span></li>
-            <li><b>Anche</b><span>Python, SQL e PostgreSQL, modellazione dati
+            <li><b>Front-end</b><span data-en="React, Next.js, JavaScript and TypeScript, HTML, CSS">React, Next.js, JavaScript e TypeScript, HTML, CSS</span></li>
+            <li><b data-en="Tools">Strumenti</b><span data-en="Git and GitHub, deployment on GitHub Pages">Git e GitHub, deploy su GitHub Pages</span></li>
+            <li><b data-en="Also">Anche</b><span data-en="Python, SQL and PostgreSQL, relational data modelling, LLM and RAG systems">Python, SQL e PostgreSQL, modellazione dati
                 relazionali, sistemi LLM e RAG</span></li>
           </ul>
         </section>
 
         <section class="cv-blocco">
-          <h2>INTERESSI</h2>
+          <h2 data-en="INTERESTS">INTERESSI</h2>
           <ul>
-            <li>Automotive e letteratura</li>
-            <li>Calcio, portiere &mdash; Europei di minifootball, Bratislava 2026</li>
-            <li>Dama olimpica &mdash; MindLab Olympics, Istanbul 2015</li>
+            <li data-en="Cars and literature">Automotive e letteratura</li>
+            <li data-en="Football, goalkeeper &mdash; Minifootball Euros, Bratislava 2026">Calcio, portiere &mdash; Europei di minifootball, Bratislava 2026</li>
+            <li data-en="Olympic checkers &mdash; MindLab Olympics, Istanbul 2015">Dama olimpica &mdash; MindLab Olympics, Istanbul 2015</li>
           </ul>
         </section>
 
         <section class="cv-blocco cv-contatti">
-          <h2>CONTATTI</h2>
+          <h2 data-en="CONTACT">CONTATTI</h2>
           <ul>
             <li><a href="mailto:lando.andrea04@gmail.com">lando.andrea04@gmail.com</a></li>
             <li><a href="tel:+393337216052">+39 3337216052</a></li>
@@ -354,36 +334,39 @@
              alt="Ritratto di Andrea bambino, virato in azzurro e bianco">
 
         <section class="cv-blocco">
-          <h2>ESPERIENZA</h2>
+          <h2 data-en="EXPERIENCE">ESPERIENZA</h2>
           <ul>
-            <li><b>Sviluppatore front-end</b><span>BBM S.p.A. &middot; Rossano Veneto &middot; 2025&ndash;2026</span></li>
+            <li><b data-en="Front-end developer">Sviluppatore front-end</b><span>BBM S.p.A. &middot; Rossano Veneto &middot; 2025&ndash;2026</span></li>
           </ul>
         </section>
 
         <section class="cv-blocco">
-          <h2>STUDI</h2>
+          <h2 data-en="EDUCATION">STUDI</h2>
           <ul>
-            <li><b>Ingegneria gestionale</b><span>Universit&agrave; di Padova &middot; Vicenza &middot; 2023&ndash;2026</span></li>
-            <li><b>Tesi</b><span>Ingegnerizzazione di un servizio informativo basato su LLM</span></li>
+            <li><b data-en="Management engineering">Ingegneria gestionale</b><span data-en="University of Padua &middot; Vicenza &middot; 2023&ndash;2026">Universit&agrave; di Padova &middot; Vicenza &middot; 2023&ndash;2026</span></li>
+            <li><b data-en="Thesis">Tesi</b><span data-en="Engineering an LLM-based information service">Ingegnerizzazione di un servizio informativo basato su LLM</span></li>
           </ul>
         </section>
 
         <section class="cv-blocco">
-          <h2>PROGETTI</h2>
+          <h2 data-en="PROJECTS">PROGETTI</h2>
           <ul>
-            <li><b>Deepser</b><span>Migrazione dati ERP: schema PostgreSQL, visualizzatore Next.js</span></li>
-            <li><b>Analisi di contratti</b><span>Estrazione di clausole con LLM</span></li>
-            <li><b>and-re.com</b><span>Sito personale, tutto in vanilla</span></li>
+            <li><b>Deepser</b><span data-en="ERP data migration: PostgreSQL schema, Next.js viewer">Migrazione dati ERP: schema PostgreSQL, visualizzatore Next.js</span></li>
+            <li><b data-en="Contract analysis">Analisi di contratti</b><span data-en="Clause extraction with LLMs">Estrazione di clausole con LLM</span></li>
+            <li><b>and-re.com</b><span data-en="Personal website, all vanilla">Sito personale, tutto in vanilla</span></li>
           </ul>
         </section>
 
         <section class="cv-blocco">
-          <h2>LINGUE</h2>
+          <h2 data-en="LANGUAGES">LINGUE</h2>
           <ul>
-            <li><b>Italiano</b><span>madrelingua</span></li>
-            <li><b>Inglese</b><span>IELTS C1 Advanced</span></li>
+            <li><b data-en="Italian">Italiano</b><span data-en="native">madrelingua</span></li>
+            <li><b data-en="English">Inglese</b><span>IELTS C1 Advanced</span></li>
           </ul>
         </section>
+
+        <!-- IT / EN: lo riempie cv-lingua.js; i testi inglesi stanno nei data-en -->
+        <div class="cv-lingua" id="cv-lingua"></div>
       </div>
 
     </div>
@@ -392,6 +375,8 @@
     </div>
   </div>
 
+  <script src="lingua.js"></script>
+  <script src="cv-lingua.js"></script>
   <script src="main.js"></script>
   <script src="apertura-cartella.js"></script>
 </body>

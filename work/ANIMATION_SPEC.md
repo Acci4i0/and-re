@@ -171,7 +171,7 @@ dai tre layout dell'originale, §12.
 
 ## 10. Come lo porto in "work"
 - `al/work/`, stessa logica di `info/`: HTML/CSS/JS vanilla, nessun build. Lenis copiato in locale (MIT).
-- `work/index.html` = home a colonna · `work/progetti.html` = indice · `work/progetto.html?p=slug` = dettaglio.
+- `work/index.html` = home a colonna · `work/progetti.html` = indice · `work/<slug>.html` (indirizzo `/work/<slug>`) = dettaglio.
   Dati dei progetti in un solo file (`work/progetti.js`): aggiungere un progetto = aggiungere un oggetto.
 - Transizioni tra pagine con le View Transitions cross-document (`@view-transition`), fallback a fade.
 - Nella home la cartella nera prende l'etichetta **work** e punta a `work/`.

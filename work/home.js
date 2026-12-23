@@ -42,7 +42,7 @@
       var p = P[i];
       items +=
         '<div class="col-item" data-item data-project="' + i + '" data-copy="' + c + '">' +
-          '<a class="col-tile" data-tile draggable="false" href="progetto.html?p=' + encodeURIComponent(p.slug) + '"' +
+          '<a class="col-tile" data-tile draggable="false" href="' + encodeURIComponent(p.slug) + '"' +
             ' aria-label="' + Work.esc(p.titolo + ", " + p.tipo + ", " + p.anno) + '"' + (c ? ' tabindex="-1" aria-hidden="true"' : "") + ">" +
             '<img class="col-cover" data-cover src="' + Work.esc(p.cover.src) + '" width="' + p.cover.w + '" height="' + p.cover.h + '"' +
               ' alt="' + Work.esc(p.cover.alt || "") + '"' + (c ? ' loading="lazy"' : ' loading="eager" fetchpriority="high"') + ' decoding="async" draggable="false">' +

@@ -1,4 +1,5 @@
-/* Pagina di un progetto: progetto.html?p=<slug>. Struttura e tempi in
+/* Pagina di un progetto: /work/<slug>, cioe' il file <slug>.html (GitHub Pages
+   serve gli .html anche senza estensione). Struttura e tempi in
    ANIMATION_SPEC.md §6 (mobile) e §12 (desktop). */
 
 (function () {
@@ -7,14 +8,14 @@
   var W = window.WORK, Work = window.Work, esc = Work.esc;
   var html = document.documentElement;
   var VEIL_KEY = "andre-work-veil";
-  var slug = new URLSearchParams(location.search).get("p");
+  var slug = decodeURIComponent(location.pathname.split("/").pop()).replace(/\.html$/, "");
   var p = Work.project(slug);
   if (!p) { location.replace("progetti.html"); return; }
   document.title = p.titolo + " — work";
 
   var ARROW_LEFT = '<svg class="back-arrow" viewBox="0 0 11 9" aria-hidden="true"><path d="M10.5 4.5H1M4.5 1 1 4.5 4.5 8" fill="none" stroke="currentColor"/></svg>';
   var ARROW_OUT = '<svg class="p-arrow" viewBox="0 0 9 9" aria-hidden="true"><path d="M1 8 8 1M2.5 1H8v5.5" fill="none" stroke="currentColor"/></svg>';
-  var NEXT_LABEL = "SCORRI PER IL PROSSIMO PROGETTO";
+  var NEXT_LABEL = Lingua.t("SCORRI PER IL PROSSIMO PROGETTO", "SCROLL FOR THE NEXT PROJECT");
 
   function rise(tag, delay, content, extra) {
     return "<" + tag + ' class="rise rise-block' + (extra && extra.cls ? " " + extra.cls : "") + '" style="--rise-delay:' + delay + "s" +
@@ -37,13 +38,13 @@
   var all = W.progetti, m = all.length;
   var here = all.indexOf(p);
   var nextIdx = m > 1 ? (here + 1) % m : here;
-  var nextHref = m > 1 ? "progetto.html?p=" + encodeURIComponent(all[nextIdx].slug) : "progetti.html";
+  var nextHref = m > 1 ? encodeURIComponent(all[nextIdx].slug) : "progetti.html";
 
   var cells =
-    '<div class="p-cell"><dt class="p-label">' + rise("span", 0.8, "TAG") + '</dt><dd><ul class="p-tags">' +
+    '<div class="p-cell"><dt class="p-label">' + rise("span", 0.8, Lingua.t("TAG", "TAGS")) + '</dt><dd><ul class="p-tags">' +
       p.tag.map(function (t, k) { return rise("li", 0.9, esc(t), { line: k }); }).join("") + "</ul></dd></div>" +
-    '<div class="p-cell"><dt class="p-label">' + rise("span", 0.8, "TIPO") + "</dt>" + rise("dd", 0.9, esc(p.tipo)) + "</div>" +
-    '<div class="p-cell"><dt class="p-label">' + rise("span", 1, "ANNO", { dur: 2 }) + "</dt>" + rise("dd", 1.1, esc(p.anno)) + "</div>" +
+    '<div class="p-cell"><dt class="p-label">' + rise("span", 0.8, Lingua.t("TIPO", "TYPE")) + "</dt>" + rise("dd", 0.9, esc(p.tipo)) + "</div>" +
+    '<div class="p-cell"><dt class="p-label">' + rise("span", 1, Lingua.t("ANNO", "YEAR"), { dur: 2 }) + "</dt>" + rise("dd", 1.1, esc(p.anno)) + "</div>" +
     (p.link.length
       ? '<div class="p-cell p-open"><dt class="p-label">' + rise("span", 1, "LINK", { dur: 2 }) + '</dt><dd><ul class="p-links">' +
           p.link.map(function (l) {
@@ -60,7 +61,7 @@
     '<section class="p-section">' +
       '<div class="p-info">' +
         '<div class="back" data-entry="' + entry + '"><a class="back-link" href="' + (entry === "home" ? "./" : "progetti.html") + '"><div class="back-clip">' +
-          rise("div", 0.5, ARROW_LEFT + "INDIETRO", { cls: "back-text" }) + "</div></a></div>" +
+          rise("div", 0.5, ARROW_LEFT + Lingua.t("INDIETRO", "BACK"), { cls: "back-text" }) + "</div></a></div>" +
         '<div class="p-details">' +
           '<h1 class="p-title">' + rise("span", 0.6, esc(p.titolo)) + "</h1>" +
           '<p class="t-detail p-description" data-rise-text style="--rise-delay:0.7s">' + Work.riseWords(p.descrizione) + "</p>" +
@@ -80,7 +81,7 @@
             "</a>" +
             '<div class="next-markers" aria-hidden="true">' + markers + "</div>" +
           "</div>" +
-          '<button type="button" class="next"><span>PROSSIMO PROGETTO</span><span aria-hidden="true">→</span></button>' +
+          '<button type="button" class="next"><span>' + Lingua.t("PROSSIMO PROGETTO", "NEXT PROJECT") + '</span><span aria-hidden="true">→</span></button>' +
         "</div>" +
       "</div>" +
     "</section>";

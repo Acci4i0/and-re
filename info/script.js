@@ -4,6 +4,9 @@
 // Tutti i dati specifici della persona stanno in puzzle.js (global PUZZLE);
 // l'algoritmo dei layout sta in generator.js (global generateLayout).
 
+// In inglese clues_en prende il posto di clues (vedi ../lingua.js).
+Lingua.traduci(PUZZLE);
+
 // Indizi normalizzati: risposte in MAIUSCOLO e solo A-Z.
 const CLUES = PUZZLE.clues.map(normalizeClue);
 
@@ -36,6 +39,9 @@ main();
 
 function main() {
   document.title = PUZZLE.title;
+  document.getElementById("lingua").innerHTML = Lingua.selettore();
+  document.getElementById("rotate-text").textContent =
+    Lingua.t("Ruota il telefono in verticale", "Please rotate your device");
   renderFooter();
 
   if (!LAYOUTS.portrait || !LAYOUTS.landscape) {
@@ -100,12 +106,12 @@ function contactBlock(contact) {
   div.className = "contact";
 
   const labels = document.createElement("ul");
-  labels.appendChild(listItem("head-list", "CONTACT"));
+  labels.appendChild(listItem("head-list", Lingua.t("CONTATTI", "CONTACT")));
   labels.appendChild(listItem("spacer", "m."));
   for (const prefix of ["m.", "t.", "i.", "©"]) labels.appendChild(listItem(null, prefix));
 
   const values = document.createElement("ul");
-  values.appendChild(listItem("spacer", "CONTACT"));
+  values.appendChild(listItem("spacer", Lingua.t("CONTATTI", "CONTACT")));
   values.appendChild(linkItem(`mailto:${contact.mail}`, contact.mail));
   values.appendChild(linkItem(`tel:${contact.tel}`, contact.telDisplay));
   values.appendChild(linkItem(contact.instagramUrl, `@${contact.instagram}`, true));

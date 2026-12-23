@@ -46,14 +46,15 @@
     }).join("");
     var insta = W.contatti[0];
     h.innerHTML =
-      '<nav class="nav fixed-full" aria-label="Principale">' +
+      '<nav class="nav fixed-full" aria-label="' + Lingua.t("Principale", "Main") + '">' +
         '<div class="nav-row nav-top">' +
           '<a class="nav-item nav-wordmark hit" href="./"' + (current === "home" ? ' aria-current="page"' : "") + ">" + navItem(esc(W.nome), 0) + "</a>" +
-          '<a class="nav-item hit" href="progetti.html"' + (current === "index" ? ' aria-current="page"' : "") + ">" + navItem("PROGETTI", 2) + "</a>" +
+          '<a class="nav-item hit" href="progetti.html"' + (current === "index" ? ' aria-current="page"' : "") + ">" + navItem(Lingua.t("PROGETTI", "PROJECTS"), 2) + "</a>" +
         "</div>" +
         '<div class="nav-row nav-bottom">' +
           '<button type="button" class="nav-item hit" aria-expanded="false" aria-controls="about" aria-haspopup="dialog">' + navItem("ABOUT", 3) + "</button>" +
           '<a class="nav-item hit" href="../">' + navItem("DESKTOP", 4) + "</a>" +
+          '<div class="nav-item nav-lingua">' + navItem(Lingua.selettore(), 5) + "</div>" +
         "</div>" +
       "</nav>" +
       '<div id="about" class="panel fixed-full" role="dialog" aria-label="About" data-open="false" inert>' +

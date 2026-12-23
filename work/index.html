@@ -23,7 +23,10 @@
         var r = new URL(document.referrer);
         inside = r.origin === location.origin && r.pathname.indexOf(location.pathname.replace(/[^/]*$/, "")) === 0;
       } catch (e) {}
-      h.setAttribute("data-intro", !rm && (reload || !inside) ? "running" : "skip");
+      // cambio di lingua: la pagina si ricarica da sola, niente intro
+      var lingua = false;
+      try { lingua = sessionStorage.getItem("andre-lingua-cambio") === "1"; sessionStorage.removeItem("andre-lingua-cambio"); } catch (e) {}
+      h.setAttribute("data-intro", !rm && !lingua && (reload || !inside) ? "running" : "skip");
       if ("onpagereveal" in window) h.setAttribute("data-vt-capable", "");
     })(document.documentElement);
   </script>
@@ -37,6 +40,7 @@
       <noscript><p style="padding:100px 12px">Questa pagina ha bisogno di JavaScript. <a href="../">Torna alla home</a>.</p></noscript>
     </main>
   </div>
+  <script src="../lingua.js"></script>
   <script src="progetti.js"></script>
   <script src="work.js"></script>
   <script src="home.js"></script>
