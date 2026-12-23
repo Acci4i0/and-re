@@ -68,9 +68,9 @@
         '<dl class="p-meta">' + cells + "</dl>" +
       "</div>" +
       '<div class="p-media">' +
-        frame(p.cover, 2, "COVER", p.titolo) +
+        frame(p.apertura || p.cover, 2, "COVER", p.titolo) +
         '<ul class="p-grid">' + p.media.map(function (x, k) {
-          return "<li>" + frame(x, 1, String(k + 1).padStart(2, "0"), x.etichetta || p.titolo) + "</li>";
+          return "<li" + (x.mezza ? ' class="p-mezza"' : "") + ">" + frame(x, 1, String(k + 1).padStart(2, "0"), x.etichetta || p.titolo) + "</li>";
         }).join("") + "</ul>" +
         '<div class="next-root">' +
           '<div class="next-bar">' +

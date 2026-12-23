@@ -536,6 +536,10 @@ img.win-media[data-image-parallax] { position: absolute; left: 0; top: calc(-50%
   .p-info { --info-gap: 36px; padding-top: 120px; }
   .p-media { --media-gap: 40px; padding-bottom: 120px; }
   .p-caption { display: flex; }
+  /* due viste "mezza" di fila stanno affiancate; le altre a tutta larghezza */
+  .p-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--media-gap) 20px; }
+  .p-grid > li { grid-column: 1 / -1; min-width: 0; }
+  .p-grid > .p-mezza { grid-column: auto; }
 }
 @media (min-width: 1200px) {
   .p-section { flex-direction: row; align-items: flex-start; min-height: 100svh; }
